@@ -1,25 +1,45 @@
 <script lang="ts">
-  import Segment from './Segment.svelte';
+  const numberOfButtons = 8;
+  let activeCount = $state(0);
+  let hoveredButtonIndex: number | null = $state(null);
+
+  function isInHoverPreview(index: number): boolean {
+    if (hoveredButtonIndex === null) return false;
+
+    if (hoveredButtonIndex < activeCount) {
+      return index >= hoveredButtonIndex && index < activeCount;
+    }
+
+    return index >= activeCount && index <= hoveredButtonIndex;
+  }
+
+  function toggleButton(index: number) {
+    activeCount = index < activeCount ? index : index + 1;
+  }
 </script>
 
 <section>
-  <div class="demo">
-    <div class="ring-buttons" role="group" aria-label="Ring segments">
-      <Segment ariaLabel="1" />
-      <Segment ariaLabel="2" />
-      <Segment ariaLabel="3" />
-      <Segment ariaLabel="4" />
-      <Segment ariaLabel="5" />
-      <Segment ariaLabel="6" />
-      <Segment ariaLabel="7" />
-      <Segment ariaLabel="8" />
+  <div class="demo" style:--number-of-buttons={numberOfButtons}>
+    <div class="ring-buttons">
+      <!-- eslint-disable-next-line @typescript-eslint/no-unused-vars -->
+      {#each { length: numberOfButtons } as _, index (index)}
+        <button
+          aria-label={`${index + 1}`}
+          style:--index={index}
+          class:active={index < activeCount}
+          class:hovered={isInHoverPreview(index)}
+          onclick={() => toggleButton(index)}
+          onmouseenter={() => (hoveredButtonIndex = index)}
+          onmouseleave={() => (hoveredButtonIndex = null)}
+        ></button>
+      {/each}
+      <div class="cover"></div>
     </div>
-
     <div class="edge-fade" aria-hidden="true"></div>
   </div>
 
   <div class="about">
-    <h2 class="title">Ring Button</h2>
+    <h2 class="title">RingButton</h2>
     <p class="description">
       <a href="https://web.poecdn.com/image/passive-skill/atlas-background-4.webp?">background</a> is
       the PoE 1 3.30 atlas tree background
@@ -37,7 +57,11 @@
   }
 
   .demo {
-    --button-size: 200px;
+    --ring-size: 200px;
+    --button-thickness: calc((pi * var(--ring-size)) / var(--number-of-buttons));
+    --button-height: calc(var(--ring-size) - var(--ring-size) * 0.15);
+    --button-background: rgb(50, 45, 45);
+    --button-active: #55ecba;
 
     width: 100%;
     aspect-ratio: 8/3;
@@ -46,6 +70,7 @@
     place-items: center;
     position: relative;
     isolation: isolate;
+    container-type: inline-size;
 
     --atlas-background: #0a0b14;
     background-color: var(--atlas-background);
@@ -62,8 +87,6 @@
 
     aspect-ratio: 1;
     translate: -50% -50%;
-
-    z-index: -1;
   }
   .demo::before {
     background: url('./inner.svg') center / cover no-repeat;
@@ -102,7 +125,6 @@
       transform: rotate(1turn);
     }
   }
-
   .edge-fade {
     position: absolute;
     inset: 0;
@@ -119,59 +141,64 @@
 
   .ring-buttons {
     position: relative;
-    width: var(--button-size);
-    height: var(--button-size);
+    width: var(--ring-size);
+    height: var(--ring-size);
+    z-index: 1;
+
+    border-radius: 100%;
+
+    display: grid;
+    place-items: center;
+    overflow: hidden;
   }
 
-  /* 
-  triangles
-  points [a, b, c]
-  [a] is always where [b] was previously
-  [b] will be where ever makes the rest of the right isosceles triaangle
-  [c] is the center always a 50% 50%
+  button {
+    position: absolute;
+    width: calc(var(--ring-size) / 2);
+    height: var(--button-thickness);
+    text-align: right;
+    left: 50%;
 
-  a ------|------ b
-  |             ╱
-  |           ╱
-  |         ╱
-  —       ╱
-  |     ╱
-  |   ╱
-  | ╱
-  c 
+    border: none;
+    background-color: var(--button-background);
+    cursor: pointer;
 
-  */
+    --center: calc(360deg / var(--number-of-buttons) / 2);
+    --normalise: calc(90deg - var(--center));
+    --offset: calc(360deg / var(--number-of-buttons));
 
-  /* 0 - 45 */
-  :global(.segment:nth-child(1)) {
-    clip-path: polygon(50% 0%, 100% 0%, 50% 50%);
+    transform-origin: left center;
+    transform: rotate(calc(var(--index) * var(--offset) - var(--normalise)));
+
+    clip-path: polygon(0% 50%, 100% 0%, 100% 100%);
+
+    transition: background-color 0.25s ease-in-out;
   }
-  /* 45 - 90 */
-  :global(.segment:nth-child(2)) {
-    clip-path: polygon(100% 0%, 100% 50%, 50% 50%);
+  button:hover {
+    z-index: 10;
   }
-  /* 90 - 135 */
-  :global(.segment:nth-child(3)) {
-    clip-path: polygon(100% 50%, 100% 100%, 50% 50%);
+  button:hover:not(.active),
+  .hovered:not(.active) {
+    background-color: hsl(from var(--button-background) h s calc(l - 4));
   }
-  /* 135 - 180 */
-  :global(.segment:nth-child(4)) {
-    clip-path: polygon(100% 100%, 50% 100%, 50% 50%);
+  .active {
+    background-color: var(--button-active);
   }
-  /* 180 - 225 */
-  :global(.segment:nth-child(5)) {
-    clip-path: polygon(50% 100%, 0% 100%, 50% 50%);
+  .active:hover,
+  .active.hovered {
+    background-color: hsl(from var(--button-active) h s calc(l - 23));
   }
-  /* 225 - 270 */
-  :global(.segment:nth-child(6)) {
-    clip-path: polygon(0% 100%, 0% 50%, 50% 50%);
-  }
-  /* 270 - 315  */
-  :global(.segment:nth-child(7)) {
-    clip-path: polygon(0% 50%, 0% 0%, 50% 50%);
-  }
-  /* 315 - 360 */
-  :global(.segment:nth-child(8)) {
-    clip-path: polygon(0% 0%, 50% 0%, 50% 50%);
+
+  .cover {
+    width: var(--button-height);
+    aspect-ratio: 1;
+
+    background: url('./inner.svg') center / 100cqw no-repeat;
+    overflow: hidden;
+
+    border-radius: 100%;
+    z-index: 10;
+
+    animation: spin 500s linear infinite;
   }
 </style>
