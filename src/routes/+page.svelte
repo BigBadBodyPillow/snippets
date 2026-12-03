@@ -1,5 +1,6 @@
 <script lang="ts">
   import Acordian from '../components/Acordian.svelte';
+  import ButtonBorder from '../components/ButtonBorder/ButtonBorder.svelte';
   import Carousel from '../components/Carousel/Carousel.svelte';
   import ChipFade from '../components/ChipFade/ChipFade.svelte';
   import Cursor from '../components/Cursor/Cursor.svelte';
@@ -8,7 +9,6 @@
   import RainbowLine from '../components/RainbowLine.svelte';
   import RangeInput from '../components/Range/RangeInput.svelte';
   import RingButton from '../components/RingButton/RingButton.svelte';
-  import RingButton2 from '../components/RingButton/RingButton.svelte';
   import Texture from '../components/Texture/Texture.svelte';
   import TiltableCard from '../components/TiltableCard/TiltableCard.svelte';
 
@@ -66,6 +66,8 @@
   <RangeInput />
 
   <RingButton />
+
+  <ButtonBorder />
 </div>
 
 <style>
