@@ -1,6 +1,6 @@
 <section>
   <div class="demo">
-    <button aria-label=".button"></button>
+    <div class="card"></div>
   </div>
 
   <div class="about">
@@ -13,6 +13,7 @@
       >
         theperfectMagazie
       </a>
+      timing function from <a href="https://easingwizard.com/">Easing Wizard</a>
 
       <br />
       <br />
@@ -39,94 +40,77 @@
 
     width: 100%;
     aspect-ratio: 16/9;
-    max-height: 250px;
+    max-height: 350px;
 
     background: url('./776351273_18620832001058378_509218276312989288_n.jpg');
-    background-position-y: 18%;
+    background-position-y: 15%;
     background-size: cover;
   }
 
   @property --angle {
     syntax: '<angle>';
-    initial-value: 0deg;
+    initial-value: -0deg;
     inherits: false;
   }
-  @property --gradient-colour-1 {
+  @property --gradient-stop-1 {
+    syntax: '<color>';
+    initial-value: rgba(255, 255, 255, 0.1);
+    inherits: false;
+  }
+  @property --gradient-stop-2 {
     syntax: '<color>';
     initial-value: white;
     inherits: false;
   }
-  @property --gradient-colour-2 {
+  @property --gradient-stop-3 {
     syntax: '<color>';
-    initial-value: oklch(63.064% 0.25488 23.602);
-    inherits: false;
-  }
-  @property --gradient-colour-3 {
-    syntax: '<color>';
-    initial-value: white;
+    initial-value: rgba(255, 255, 255, 0.1);
     inherits: false;
   }
 
-  button {
+  .card {
     --transition:
-      --gradient-colour-1 1.33s ease, --gradient-colour-2 0.66s ease, --gradient-colour-3 1s ease;
+      --gradient-stop-1 1s ease, --gradient-stop-2 0.5s ease-in-out, --gradient-stop-3 1s;
+
+    --gradient-colour-1: var(--accent);
+    --gradient-colour-2: white;
+    --gradient-colour-2: var(--gradient-colour-1);
+
     --background-gradient: conic-gradient(
       from var(--angle),
-      var(--gradient-colour-1) 40%,
-      var(--gradient-colour-2),
-      var(--gradient-colour-3) 60%
+      var(--gradient-stop-1) 40%,
+      var(--gradient-stop-2),
+      var(--gradient-stop-3) 60%
     );
+    width: 300px;
+    aspect-ratio: 1;
 
-    padding: 1rem 2rem;
     border-radius: var(--radius);
-    font-family: var(--font-space-grotesk);
-    text-transform: lowercase;
 
-    border: 2px solid transparent;
+    border: 8px dashed transparent;
     background: var(--background-gradient);
     background-origin: border-box;
     background-clip: border-area;
 
-    backdrop-filter: blur(1px);
+    backdrop-filter: blur(2px);
     cursor: pointer;
 
-    animation: spin 1.33s linear infinite;
+    animation: spin 6s cubic-bezier(0.946, 0.006, 0.244, 0.943) infinite;
 
-    transition: var(--transition);
-  }
-  button::before {
-    content: '.button';
-    background-image: var(--background-gradient);
-
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: white;
-
-    animation: inherit;
     transition:
       var(--transition),
-      color 1s ease;
+      backdrop-filter 2s;
   }
 
-  button:hover,
-  button:focus-visible,
-  button:hover::before {
-    --gradient-colour-1: var(--accent);
-    --gradient-colour-2: white;
-    --gradient-colour-3: var(--accent);
+  .card:hover {
+    backdrop-filter: blur(4px);
+    --gradient-stop-2: var(--gradient-colour-1);
   }
-  button:hover::before {
-    color: var(--accent);
-  }
-  button:active {
-    --gradient-colour-1: white;
-    --gradient-colour-2: var(--accent);
-    --gradient-colour-3: white;
-  }
-  button:active::before {
-    color: white;
-    background: none;
-    --transition: none;
+  .card:active {
+    backdrop-filter: blur(8px);
+    --gradient-stop-1: white;
+    --gradient-stop-2: var(--gradient-colour-1);
+    --gradient-stop-3: white;
   }
 
   @keyframes spin {
