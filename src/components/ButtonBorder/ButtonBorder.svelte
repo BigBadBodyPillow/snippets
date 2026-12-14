@@ -1,6 +1,6 @@
 <section>
   <div class="demo">
-    <div class="card"></div>
+    <div class="card">Text in the card</div>
   </div>
 
   <div class="about">
@@ -54,7 +54,7 @@
   }
   @property --gradient-stop-1 {
     syntax: '<color>';
-    initial-value: rgba(255, 255, 255, 0.1);
+    initial-value: rgba(255, 255, 255, 0.3);
     inherits: false;
   }
   @property --gradient-stop-2 {
@@ -64,7 +64,7 @@
   }
   @property --gradient-stop-3 {
     syntax: '<color>';
-    initial-value: rgba(255, 255, 255, 0.1);
+    initial-value: rgba(255, 255, 255, 0.3);
     inherits: false;
   }
 
@@ -82,12 +82,18 @@
       var(--gradient-stop-2),
       var(--gradient-stop-3) 60%
     );
-    width: 300px;
-    aspect-ratio: 1;
 
-    border-radius: var(--radius);
+    display: grid;
+    place-items: center;
+    color: hsl(from white h s l / 0.8);
 
-    border: 8px dashed transparent;
+    width: 200px;
+    height: 60px;
+    /* aspect-ratio: 1; */
+
+    border-radius: calc(var(--radius) * 2);
+
+    border: 4px dashed transparent;
     background: var(--background-gradient);
     background-origin: border-box;
     background-clip: border-area;
@@ -95,19 +101,21 @@
     backdrop-filter: blur(2px);
     cursor: pointer;
 
-    animation: spin 6s cubic-bezier(0.946, 0.006, 0.244, 0.943) infinite;
+    animation: spin 3s cubic-bezier(0.546, 0.86, 0.344, 0.943) infinite;
 
     transition:
+      color 1s,
       var(--transition),
       backdrop-filter 2s;
   }
 
   .card:hover {
     backdrop-filter: blur(4px);
+    color: var(--accent);
     --gradient-stop-2: var(--gradient-colour-1);
   }
   .card:active {
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(2px);
     --gradient-stop-1: white;
     --gradient-stop-2: var(--gradient-colour-1);
     --gradient-stop-3: white;

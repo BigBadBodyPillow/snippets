@@ -7,6 +7,7 @@
   import Nav from '../components/Nav/Nav.svelte';
   import Popover from '../components/Popover.svelte';
   import RainbowLine from '../components/RainbowLine.svelte';
+  import Random from '../components/Random.svelte';
   import RangeInput from '../components/Range/RangeInput.svelte';
   import RingButton from '../components/RingButton/RingButton.svelte';
   import Texture from '../components/Texture/Texture.svelte';
@@ -68,6 +69,8 @@
   <RingButton />
 
   <ButtonBorder />
+
+  <Random />
 </div>
 
 <style>
