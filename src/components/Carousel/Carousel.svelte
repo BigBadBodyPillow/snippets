@@ -111,8 +111,14 @@
 
     color: var(--text);
     background-color: var(--accent);
-    padding-bottom: 0.1em; /*Magic number*/
+    padding-bottom: 0.2em; /*Magic number*/
     border: none;
+    border-radius: 20px;
+
+    @supports (corner-shape: squircle) {
+      corner-shape: squircle;
+      border-radius: 30px;
+    }
 
     cursor: pointer;
   }

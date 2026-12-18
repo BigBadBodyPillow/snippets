@@ -1,19 +1,23 @@
+<script lang="ts">
+  let active = $state(0);
+</script>
+
 <section>
-  <div class="demo">
-    <button>
-      Button
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
+  <div class="demo" class:active>
+    <button
+      type="button"
+      onclick={() => {
+        active += 1;
+      }}
+    >
+      Random
+      {#key active}
+        <span class="particles" aria-hidden="true">
+          {#each { length: 8 }}
+            <span></span>
+          {/each}
+        </span>
+      {/key}
     </button>
   </div>
 
@@ -25,58 +29,118 @@
 
 <style>
   section {
-    --button-background: rgb(58, 21, 44);
-    max-height: 800px;
+    --button-background: hsl(323, 47%, 15%);
+    --button-color: hsl(from var(--button-background) h calc(s - 20) calc(l + 60));
+    --hue: random(0, 360);
+
     width: 100%;
-    background-color: var(--section-bg);
+    overflow: hidden;
     padding: var(--spacing-16);
     margin-bottom: var(--spacing-32);
+    background-color: var(--section-bg);
   }
 
   .demo {
     width: 100%;
-    padding-block: 5rem;
-    /* aspect-ratio: 16/9; */
+    padding-block: 10rem;
     display: grid;
     place-items: center;
+    overflow: hidden;
+    border: 1px solid hsl(from var(--text) h s l / 0.066);
+
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent 0,
+        transparent 39px,
+        hsl(from var(--text) h s l / 0.033) 40px
+      ),
+      repeating-linear-gradient(
+        135deg,
+        transparent 0,
+        transparent 39px,
+        hsl(from var(--text) h s l / 0.033) 40px
+      );
   }
 
   button {
     position: relative;
 
-    padding: 1rem 2rem;
+    font-family: var(--font-space-grotesk);
+    color: var(--button-color);
+    background: var(--button-background);
+    padding: 1.5rem 2rem;
 
-    background-color: var(--button-background);
-    border: 4px solid rgba(255, 255, 255, 0.1);
-    /* color: var(--text); */
-    color: hsl(from var(--button-background) h calc(s - 25) calc(l + 35));
-    border-radius: var(--radius);
+    border: 1px solid hsl(from var(--button-color) h s l / 0.33);
+    border-radius: 20px;
+    @supports (corner-shape: squircle) {
+      corner-shape: squircle;
+      border-radius: 25px;
+    }
 
     cursor: pointer;
 
-    backdrop-filter: blur(4px);
-
     transition:
-      background-color 0.25s,
-      border-color 0.25s,
-      color 0.25s;
+      transform 10ms ease,
+      color 0.2 ease,
+      border-color 0.2 ease;
+  }
+
+  button:hover {
+    --button-color: hsl(from var(--button-background) h calc(s - 20) calc(l + 66));
+    border-color: hsl(from var(--button-color) h s l / 0.66);
   }
 
   button:active {
-    background-color: hsl(from var(--button-background) h calc(s - 10) l);
-    border-color: rgba(255, 255, 255, 0.2);
-    color: hsl(from var(--button-background) h calc(s - 25) calc(l + 55));
+    transform: scale(0.98);
   }
 
-  span {
+  .particles,
+  .particles span {
     position: absolute;
-    width: 10px;
-    height: 10px;
-
     inset: 50%;
-    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
 
-    background-color: aqua;
+  .particles span {
+    width: 0.88rem;
+    height: 0.88rem;
+
+    border-radius: 20px;
+    @supports (corner-shape: squircle) {
+      corner-shape: squircle;
+      border-radius: 25px;
+    }
+
+    background-color: hsl(var(--hue) 78% 66%);
+    box-shadow: 0 0 1rem hsl(var(--hue) 78% 66% / 0.55);
+
+    transform: translate(-50%, -50%);
     opacity: 0;
+  }
+
+  .active .particles span {
+    animation: pop 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes pop {
+    45% {
+      opacity: 1;
+      transform: translate(random(-140px, 140px), random(-130px, 90px)) scale(random(1, 1.2));
+    }
+    100% {
+      transform: translate(random(-190px, 190px), random(-170px, 150px)) scale(random(0.1, 0.3));
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button {
+      transition: none;
+    }
+
+    .active .particles span {
+      animation-duration: 1ms;
+    }
   }
 </style>

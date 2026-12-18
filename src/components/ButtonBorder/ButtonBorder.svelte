@@ -4,7 +4,7 @@
   </div>
 
   <div class="about">
-    <h2 class="title">Button Border</h2>
+    <h2 class="title">gradient border while center is transparent</h2>
     <div class="description">
       <p>Using border-clip for borders</p>
       Background is gracie abrams photshoot for
@@ -13,6 +13,7 @@
       >
         theperfectMagazie
       </a>
+
       timing function from <a href="https://easingwizard.com/">Easing Wizard</a>
 
       <br />

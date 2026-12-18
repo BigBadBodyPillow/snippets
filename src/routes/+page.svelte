@@ -10,7 +10,7 @@
   import Random from '../components/Random.svelte';
   import RangeInput from '../components/Range/RangeInput.svelte';
   import RingButton from '../components/RingButton/RingButton.svelte';
-  import Texture from '../components/Texture/Texture.svelte';
+  // import Texture from '../components/Texture/Texture.svelte';
   import TiltableCard from '../components/TiltableCard/TiltableCard.svelte';
 
   let altPressed = $state(false);
@@ -43,7 +43,7 @@
 
   <Acordian />
 
-  <Texture />
+  <!-- <Texture /> -->
 
   <Popover />
 
