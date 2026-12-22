@@ -10,6 +10,7 @@
   import Random from '../components/Random.svelte';
   import RangeInput from '../components/Range/RangeInput.svelte';
   import RingButton from '../components/RingButton/RingButton.svelte';
+  import SvgTransform from '../components/SvgTransform.svelte';
   // import Texture from '../components/Texture/Texture.svelte';
   import TiltableCard from '../components/TiltableCard/TiltableCard.svelte';
 
@@ -71,6 +72,8 @@
   <ButtonBorder />
 
   <Random />
+
+  <SvgTransform />
 </div>
 
 <style>
