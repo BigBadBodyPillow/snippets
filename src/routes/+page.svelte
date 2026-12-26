@@ -10,7 +10,6 @@
   import Random from '../components/Random.svelte';
   import RangeInput from '../components/Range/RangeInput.svelte';
   import RingButton from '../components/RingButton/RingButton.svelte';
-  import SvgTransform from '../components/SvgTransform.svelte';
   // import Texture from '../components/Texture/Texture.svelte';
   import TiltableCard from '../components/TiltableCard/TiltableCard.svelte';
 
@@ -32,6 +31,13 @@
 
   function handleBlur() {
     altPressed = false;
+  }
+
+  function jump(direction: 'top' | 'bottom') {
+    window.scrollTo({
+      top: direction === 'top' ? 0 : document.documentElement.scrollHeight,
+      behavior: 'smooth'
+    });
   }
 </script>
 
@@ -72,8 +78,11 @@
   <ButtonBorder />
 
   <Random />
+</div>
 
-  <SvgTransform />
+<div class="jump-group">
+  <button aria-label="scroll to top" onclick={() => jump('top')}>↑</button>
+  <button aria-label="scroll to bottom" onclick={() => jump('bottom')}>↓</button>
 </div>
 
 <style>
@@ -110,5 +119,42 @@
     justify-content: center;
     align-items: center;
     position: relative;
+  }
+
+  .jump-group {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+
+    background-color: var(--section-bg);
+    padding: var(--spacing-10);
+    margin: var(--spacing-16);
+  }
+
+  .jump-group button {
+    padding: var(--spacing-10) var(--spacing-8);
+
+    border: none;
+    border-radius: var(--radius);
+    background-color: light-dark(
+      hsl(from var(--background) h s calc(l - 10)),
+      hsl(from var(--background) h s calc(l + 10))
+    );
+
+    cursor: pointer;
+    font-size: var(--font-20);
+
+    transition: background-color 0.2s;
+  }
+  .jump-group button:hover {
+    background-color: light-dark(
+      hsl(from var(--background) h s calc(l - 15)),
+      hsl(from var(--background) h s calc(l + 15))
+    );
   }
 </style>
