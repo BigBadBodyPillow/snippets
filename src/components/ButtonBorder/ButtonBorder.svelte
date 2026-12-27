@@ -89,7 +89,7 @@
     color: hsl(from white h s l / 0.8);
 
     width: 200px;
-    height: 60px;
+    height: 280px;
     /* aspect-ratio: 1; */
 
     border-radius: calc(var(--radius) * 2);
@@ -99,19 +99,19 @@
     background-origin: border-box;
     background-clip: border-area;
 
-    backdrop-filter: blur(2px);
+    backdrop-filter: blur(4px);
     cursor: pointer;
 
-    animation: spin 3s cubic-bezier(0.546, 0.86, 0.344, 0.943) infinite;
+    animation: spin 1.8s cubic-bezier(0.546, 0.86, 0.344, 0.943) infinite;
 
     transition:
       color 1s,
       var(--transition),
-      backdrop-filter 2s;
+      backdrop-filter 1.37s;
   }
 
   .card:hover {
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur(8px);
     color: var(--accent);
     --gradient-stop-2: var(--gradient-colour-1);
   }

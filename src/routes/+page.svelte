@@ -137,7 +137,7 @@
   }
 
   .jump-group button {
-    padding: var(--spacing-10) var(--spacing-8);
+    padding: var(--spacing-10) var(--spacing-16);
 
     border: none;
     border-radius: var(--radius);
