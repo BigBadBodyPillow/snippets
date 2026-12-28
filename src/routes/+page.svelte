@@ -4,6 +4,7 @@
   import Carousel from '../components/Carousel/Carousel.svelte';
   import ChipFade from '../components/ChipFade/ChipFade.svelte';
   import Cursor from '../components/Cursor/Cursor.svelte';
+  import MouseTrackedGrid from '../components/MouseTrackedGrid/MouseTrackedGrid.svelte';
   import Nav from '../components/Nav/Nav.svelte';
   import Popover from '../components/Popover.svelte';
   import RainbowLine from '../components/RainbowLine.svelte';
@@ -78,6 +79,8 @@
   <ButtonBorder />
 
   <Random />
+
+  <MouseTrackedGrid />
 </div>
 
 <div class="jump-group">

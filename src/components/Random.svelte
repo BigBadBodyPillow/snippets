@@ -59,7 +59,6 @@
     display: grid;
     place-items: center;
     overflow: hidden;
-    border: 1px solid hsl(from var(--text) h s l / 0.066);
   }
 
   @function --lowerOpacity(--color <color>) returns <color> {
