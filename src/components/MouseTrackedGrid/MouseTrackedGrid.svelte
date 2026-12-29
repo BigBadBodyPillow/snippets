@@ -21,6 +21,8 @@
 <section>
   <div class="demo" role="presentation" onpointermove={trackCursor}>
     <div class="cursor" style:left="{cursorPosition.x}px" style:top="{cursorPosition.y}px"></div>
+    <div class="cover"></div>
+    <div class="text">.space</div>
   </div>
 
   <div class="about">
@@ -32,6 +34,7 @@
 <style>
   section {
     --demo-border: light-dark(rgb(207, 207, 207), rgb(21, 21, 21));
+    --font-size: 10rem;
     max-height: 800px;
     width: 100%;
     background-color: var(--section-bg);
@@ -59,14 +62,14 @@
     content: '';
     position: absolute;
     inset: 0;
-    z-index: 2;
+    z-index: 1;
 
     background: url('./noise.svg');
     opacity: 0.1;
   }
 
   .cursor {
-    --opacity: 0.2;
+    --opacity: 1;
 
     position: absolute;
 
@@ -80,5 +83,34 @@
       hsl(from var(--accent) h s l / var(--opacity)),
       transparent 70%
     );
+  }
+
+  .cover {
+    position: absolute;
+    inset: 0;
+
+    background-color: var(--section-bg);
+    clip-path: polygon(10% 15%, 15% 15%, 15% 25%, 10% 25%);
+
+    z-index: 1;
+  }
+
+  .text {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--text);
+    font-family: var(--font-roboto-mono);
+    font-size: var(--font-size);
+
+    z-index: 1;
+
+    transition: color 0.33s;
+  }
+  .demo:hover .text {
+    color: var(--section-bg);
   }
 </style>
