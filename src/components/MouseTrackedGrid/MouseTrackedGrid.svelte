@@ -23,6 +23,7 @@
     <div class="cursor" style:left="{cursorPosition.x}px" style:top="{cursorPosition.y}px"></div>
     <div class="cover"></div>
     <div class="text">.space</div>
+    <div class="grid"></div>
   </div>
 
   <div class="about">
@@ -33,7 +34,7 @@
 
 <style>
   section {
-    --demo-border: light-dark(rgb(207, 207, 207), rgb(21, 21, 21));
+    --demo-border: light-dark(rgb(207, 207, 207), rgb(36, 36, 36));
     --font-size: 10rem;
     max-height: 800px;
     width: 100%;
@@ -54,22 +55,26 @@
     content: '';
     position: absolute;
     inset: 0;
-    z-index: 1;
+    z-index: 2;
 
     backdrop-filter: blur(40px);
+
+    pointer-events: none;
   }
   .demo:after {
     content: '';
     position: absolute;
     inset: 0;
-    z-index: 1;
+    z-index: 999;
 
     background: url('./noise.svg');
     opacity: 0.1;
+
+    pointer-events: none;
   }
 
   .cursor {
-    --opacity: 1;
+    --opacity: 0.2;
 
     position: absolute;
 
@@ -77,7 +82,12 @@
     height: 300px;
     border-radius: 100vw;
     transform: translate(-50%, -50%);
+    z-index: 1;
 
+    pointer-events: none;
+  }
+
+  .demo:hover .cursor {
     background: radial-gradient(
       circle,
       hsl(from var(--accent) h s l / var(--opacity)),
@@ -92,7 +102,8 @@
     background-color: var(--section-bg);
     clip-path: polygon(10% 15%, 15% 15%, 15% 25%, 10% 25%);
 
-    z-index: 1;
+    z-index: 3;
+    pointer-events: none;
   }
 
   .text {
@@ -106,11 +117,39 @@
     font-family: var(--font-roboto-mono);
     font-size: var(--font-size);
 
-    z-index: 1;
+    z-index: 4;
 
     transition: color 0.33s;
   }
+
   .demo:hover .text {
+    pointer-events: none;
     color: var(--section-bg);
+  }
+
+  @property --grid-bg {
+    syntax: '<color>';
+    initial-value: hsl(0 0% 18%);
+    inherits: false;
+  }
+
+  .grid {
+    position: absolute;
+    inset: 0;
+
+    z-index: 3;
+
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--grid-bg) 0px,
+      var(--grid-bg) 1px,
+      transparent 1px,
+      transparent 40px
+    );
+
+    transition: --grid-bg 0.33s;
+  }
+  .demo:hover .grid {
+    --grid-bg: var(--section-bg);
   }
 </style>
