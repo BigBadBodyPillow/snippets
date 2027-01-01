@@ -3,8 +3,9 @@
   import ButtonBorder from '../components/ButtonBorder/ButtonBorder.svelte';
   import Carousel from '../components/Carousel/Carousel.svelte';
   import ChipFade from '../components/ChipFade/ChipFade.svelte';
+  import Collision from '../components/Collision.svelte';
   import Cursor from '../components/Cursor/Cursor.svelte';
-  import MouseTrackedGrid from '../components/MouseTrackedGrid/MouseTrackedGrid.svelte';
+  import InvertColor from '../components/invertColor/invertColor.svelte';
   import Nav from '../components/Nav/Nav.svelte';
   import Popover from '../components/Popover.svelte';
   import RainbowLine from '../components/RainbowLine.svelte';
@@ -80,7 +81,9 @@
 
   <Random />
 
-  <MouseTrackedGrid />
+  <InvertColor />
+
+  <Collision />
 </div>
 
 <div class="jump-group">

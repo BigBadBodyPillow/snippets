@@ -21,14 +21,16 @@
 <section>
   <div class="demo" role="presentation" onpointermove={trackCursor}>
     <div class="cursor" style:left="{cursorPosition.x}px" style:top="{cursorPosition.y}px"></div>
-    <div class="cover"></div>
     <div class="text">.space</div>
     <div class="grid"></div>
   </div>
 
   <div class="about">
-    <h2 class="title">Mouse tracked grid</h2>
-    <p class="description">Youtume mouse track glow but also have a grid in front of it</p>
+    <h2 class="title">Invert color</h2>
+    <p class="description">
+      glow that is cursor tracked and color of content becomes the same as the background when
+      hovering the parent.
+    </p>
   </div>
 </section>
 
@@ -46,7 +48,7 @@
   .demo {
     position: relative;
     width: 100%;
-    height: 500px;
+    height: 300px;
     border: 4px solid var(--demo-border);
     overflow: hidden;
   }
@@ -93,17 +95,6 @@
       hsl(from var(--accent) h s l / var(--opacity)),
       transparent 70%
     );
-  }
-
-  .cover {
-    position: absolute;
-    inset: 0;
-
-    background-color: var(--section-bg);
-    clip-path: polygon(10% 15%, 15% 15%, 15% 25%, 10% 25%);
-
-    z-index: 3;
-    pointer-events: none;
   }
 
   .text {
